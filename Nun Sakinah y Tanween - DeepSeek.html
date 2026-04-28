@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Esquema Visual Completo - Reglas de Nun Sakinah y Tanween</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .main-container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 50px 40px;
+            max-width: 1100px;
+            width: 100%;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .main-title {
+            text-align: center;
+            color: #ffffff;
+            font-size: 2.5em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .main-subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 1.1em;
+            margin-bottom: 50px;
+            font-weight: 400;
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Grid principal: 3 columnas (Idhar, Idgham con subgrid, Iqlab, Ikhfa) */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* Tarjeta base */
+        .card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 30px;
+            padding: 30px 25px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* La tarjeta de Idgham ocupa 2 filas para albergar las sub-tarjetas */
+        .card.idgham-full {
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Sub-tarjetas dentro de Idgham */
+        .sub-card {
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        .sub-card:hover {
+            background: rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Badge circular */
+        .rule-badge {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: 900;
+            color: #ffffff;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .rule-name {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 5px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .rule-meaning {
+            font-size: 0.9em;
+            color: #94a3b8;
+            margin-bottom: 15px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+
+        .letters-box {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 50px;
+            padding: 12px 20px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+        }
+
+        .letters-label {
+            font-size: 0.75em;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 6px;
+        }
+
+        .letters-arabic {
+            font-family: 'Traditional Arabic', 'Times New Roman', serif;
+            font-weight: bold;
+            direction: rtl;
+            letter-spacing: 4px;
+            line-height: 1.4;
+        }
+
+        .ghunnah-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .example-box {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            padding: 10px 15px;
+            width: 100%;
+            font-size: 0.85em;
+            color: #cbd5e1;
+            position: relative;
+            z-index: 1;
+            text-align: left;
+            line-height: 1.6;
+        }
+
+        .example-box i {
+            margin-right: 6px;
+            color: #fbbf24;
+        }
+
+        .exception-note {
+            font-size: 0.8em;
+            color: #f87171;
+            font-weight: 600;
+            background: rgba(248, 113, 113, 0.1);
+            padding: 8px 12px;
+            border-radius: 15px;
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* COLORES POR REGLA */
+        .card.idhar .rule-badge { background: linear-gradient(135deg, #3b82b6, #2563eb); }
+        .card.idhar .letters-arabic { color: #60a5fa; }
+        .card.idhar .ghunnah-tag { background: #dc2626; color: white; }
+
+        .card.idgham-full .rule-badge { background: linear-gradient(135deg, #10b981, #059669); }
+        .card.idgham-full .letters-arabic { color: #34d399; }
+        
+        .sub-ghunnah .ghunnah-tag { background: #10b981; color: white; }
+        .sub-no-ghunnah .ghunnah-tag { background: #dc2626; color: white; }
+
+        .card.iqlab .rule-badge { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .card.iqlab .letters-arabic { color: #fbbf24; }
+        .card.iqlab .ghunnah-tag { background: #10b981; color: white; }
+
+        .card.ikhfa .rule-badge { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .card.ikhfa .letters-arabic { color: #a78bfa; }
+        .card.ikhfa .ghunnah-tag { background: #10b981; color: white; }
+
+        .footer-note {
+            text-align: center;
+            color: #475569;
+            margin-top: 40px;
+            font-size: 0.9em;
+            grid-column: 1 / -1;
+        }
+
+        /* Ajustes responsivos */
+        @media (max-width: 900px) {
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+            .card.idgham-full {
+                grid-row: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <h1 class="main-title">REGLAS DE <span class="highlight">NUN SAKINAH</span> Y TANWEEN</h1>
+        <p class="main-subtitle">
+            <span style="background: #1e293b; padding: 6px 14px; border-radius: 20px;">ﻥْ</span> Nun sin vocal &nbsp;&nbsp;|&nbsp;&nbsp; 
+            <span style="background: #1e293b; padding: 6px 14px; border-radius: 20px;">◌ً ◌ٌ ◌ٍ</span> Doble vocal (Tanween)
+        </p>
+
+        <div class="rules-grid">
+            <!-- TARJETA 1: IDHAR -->
+            <div class="card idhar">
+                <div class="rule-badge">1</div>
+                <div class="rule-name">IDHAR</div>
+                <div class="rule-meaning">Clarificación</div>
+                <div class="ghunnah-tag"><i class="fas fa-times-circle"></i> SIN Ghunnah</div>
+                <div class="letters-box">
+                    <div class="letters-label">Letras de la Garganta</div>
+                    <div class="letters-arabic" style="font-size: 2.2em;">ء ه ع ح غ خ</div>
+                </div>
+                <div class="example-box">
+                    <i class="fas fa-volume-up"></i> <strong>مِنْ هَاجِرٍ</strong> → man hajara<br>
+                    <i class="fas fa-volume-up"></i> <strong>أَنْعَمْتَ</strong> → an'amta
+                </div>
+            </div>
+
+            <!-- TARJETA 2: IDGHAM (COMPLETO CON DIVISIÓN) -->
+            <div class="card idgham-full">
+                <div class="rule-badge">2</div>
+                <div class="rule-name">IDGHAM</div>
+                <div class="rule-meaning">Fusión · Unir letras</div>
+                <div class="letters-box" style="margin-bottom: 5px;">
+                    <div class="letters-label">Letras Yarmalun</div>
+                    <div class="letters-arabic" style="font-size: 2.2em;">ي ر م ل و ن</div>
+                </div>
+
+                <!-- Sub-tarjeta: CON GHUNNAH -->
+                <div class="sub-card sub-ghunnah">
+                    <div class="ghunnah-tag" style="margin-bottom: 10px;"><i class="fas fa-check-circle"></i> CON GHUNNAH</div>
+                    <div class="letters-arabic" style="font-size: 2.5em; color: #34d399; margin-bottom: 10px;">ي · م · و · ن</div>
+                    <div class="example-box" style="text-align: center; font-size: 0.9em;">
+                        <i class="fas fa-lightbulb" style="color: #34d399;"></i> Se pronuncia con sonido nasal
+                    </div>
+                </div>
+
+                <!-- Sub-tarjeta: SIN GHUNNAH -->
+                <div class="sub-card sub-no-ghunnah">
+                    <div class="ghunnah-tag" style="background: #dc2626; color: white; margin-bottom: 10px;"><i class="fas fa-times-circle"></i> SIN GHUNNAH</div>
+                    <div class="letters-arabic" style="font-size: 2.5em; color: #f87171; margin-bottom: 10px;">ل · ر</div>
+                    <div class="example-box" style="text-align: center; font-size: 0.9em;">
+                        <i class="fas fa-lightbulb" style="color: #f87171;"></i> Sin sonido nasal, fusión directa
+                    </div>
+                </div>
+
+                <!-- Excepciones -->
+                <div class="exception-note">
+                    <i class="fas fa-exclamation-triangle"></i> <strong>Excepciones (se leen con Idhar):</strong><br>
+                    الدُّنْيَا · صِنْوَانٌ · قِنْوَانٌ · بُنْيَانٌ
+                </div>
+            </div>
+
+            <!-- TARJETA 3: IQLAB -->
+            <div class="card iqlab">
+                <div class="rule-badge">3</div>
+                <div class="rule-name">IQLAB</div>
+                <div class="rule-meaning">Cambio a MIM (م)</div>
+                <div class="ghunnah-tag"><i class="fas fa-check-circle"></i> CON Ghunnah</div>
+                <div class="letters-box">
+                    <div class="letters-label">Única letra</div>
+                    <div class="letters-arabic" style="font-size: 4em;">ب</div>
+                </div>
+                <div class="example-box">
+                    <i class="fas fa-sync-alt"></i> <strong>مِنْ بَعْدِ</strong> → <span style="color:#fbbf24;">mim</span>-ba'di<br>
+                    <i class="fas fa-sync-alt"></i> <strong>سَمِيعًا بَصِيرًا</strong> → sami'<span style="color:#fbbf24;">am</span>-basirā
+                </div>
+            </div>
+
+            <!-- TARJETA 4: IKHFA -->
+            <div class="card ikhfa">
+                <div class="rule-badge">4</div>
+                <div class="rule-name">IKHFA'</div>
+                <div class="rule-meaning">Ocultación</div>
+                <div class="ghunnah-tag"><i class="fas fa-check-circle"></i> CON Ghunnah</div>
+                <div class="letters-box">
+                    <div class="letters-label">Las 15 letras restantes</div>
+                    <div class="letters-arabic" style="font-size: 1.6em;">ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك</div>
+                </div>
+                <div class="example-box">
+                    <i class="fas fa-volume-up"></i> <strong>مِنْ شَرِّ</strong> → mi<span style="color:#a78bfa;">ñ</span>-sharri<br>
+                    <i class="fas fa-volume-up"></i> <strong>أَنْزَلْنَا</strong> → a<span style="color:#a78bfa;">ñ</span>-zalnā
+                </div>
+            </div>
+        </div>
+
+        <p class="footer-note">
+            <i class="fas fa-lightbulb" style="color: #fbbf24;"></i> 
+            <strong>Ghunnah</strong> = Sonido nasal de dos tiempos. <strong style="color:#34d399;">Verde</strong> = Con Ghunnah · <strong style="color:#f87171;">Rojo</strong> = Sin Ghunnah
+        </p>
+    </div>
+</body>
+</html>
